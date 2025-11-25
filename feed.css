@@ -1,0 +1,483 @@
+:root {
+    /* Paleta de Cores do Cruzeiro */
+    --azul-royal: #00448E;
+    --azul-escuro: #002A5C;
+    --azul-claro: #2C88D9;
+    --branco: #FFFFFF;
+    --cinza-claro: #F0F4F8;
+    --texto-escuro: #1a1a1a;
+    --vermelho: #e74c3c;
+    --verde: #2ecc71;
+    --amarelo: #f1c40f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto Mono', monospace;
+}
+
+body {
+    background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-royal) 100%);
+    color: var(--branco);
+    min-height: 100vh;
+    display: flex;
+}
+
+/* ===========================
+   BARRA LATERAL (Sidebar)
+   =========================== */
+.lateral {
+    width: 70px;
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+    gap: 15px;
+    z-index: 100;
+}
+
+/* Links da barra lateral (botões quadrados arredondados) */
+.lateral a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.7);
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.lateral i {
+    font-size: 20px;
+}
+
+.lateral a:hover {
+    background-color: var(--azul-claro);
+    color: var(--branco);
+    box-shadow: 0 0 15px var(--azul-royal);
+    transform: scale(1.1);
+}
+
+/* ===========================
+   LAYOUT PRINCIPAL
+   =========================== */
+.main {
+    margin-left: 70px;
+    width: calc(100% - 70px);
+    padding: 20px;
+    display: flex;
+    flex-direction: column; /* Ajuste para header e footer fluírem bem */
+    align-items: center;
+}
+
+.feed {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ===========================
+   HEADER (Cabeçalho Superior)
+   =========================== */
+.header-top {
+    width: 100%;
+    max-width: 800px;
+    background-color: var(--branco);
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-bottom: 4px solid var(--azul-royal);
+}
+
+.header-logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--azul-royal);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -0.5px;
+}
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--texto-escuro);
+    font-size: 0.95rem;
+}
+
+.notification-badge {
+    position: relative;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--azul-royal);
+    transition: 0.2s;
+}
+
+.notification-badge:hover {
+    transform: scale(1.1);
+}
+
+/* ===========================
+   PERFIL (Cartão Compacto)
+   =========================== */
+.perfil {
+    background-color: var(--branco);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-left: 6px solid var(--azul-royal); /* Mudei para border-left para variar */
+}
+
+.infos {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.infos img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid var(--azul-royal);
+    object-fit: cover;
+}
+
+.infos .nome {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--azul-royal);
+}
+
+.botoes-perfil {
+    display: flex;
+    gap: 10px;
+}
+
+/* ===========================
+   ÁREA DE NOVA TAREFA
+   =========================== */
+.post-box {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+}
+
+.post-box h3 {
+    margin-bottom: 15px;
+    color: var(--branco);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-color: var(--cinza-claro);
+    color: var(--texto-escuro);
+    font-size: 1rem;
+    outline: none;
+    resize: vertical;
+    transition: 0.3s;
+    margin-bottom: 10px;
+}
+
+textarea:focus {
+    border-color: var(--azul-claro);
+    background-color: var(--branco);
+}
+
+/* ===========================
+   BOTÕES GERAIS
+   =========================== */
+.botao {
+    background-color: var(--azul-royal);
+    color: var(--branco);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* Espaço entre ícone e texto */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.botao:hover {
+    background-color: var(--azul-claro);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* ===========================
+   RESUMO (Cards de Estatística)
+   =========================== */
+/* Estilo inline substituído por classes robustas */
+.task-summary {
+    background: rgba(0, 68, 142, 0.6) !important;
+    border: 1px solid var(--azul-claro) !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    padding: 15px; 
+    border-radius: 8px; 
+    backdrop-filter: blur(5px);
+    display: flex; 
+    justify-content: space-around; 
+    align-items: center; 
+    flex-wrap: wrap; 
+    color: #fff;
+}
+
+.task-summary h3 {
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.task-summary > div {
+    text-align: center;
+}
+
+/* ===========================
+   GRÁFICO (Estilos para grafico.php)
+   =========================== */
+.grafico-card {
+    background-color: var(--branco);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-left: 6px solid var(--azul-royal);
+    position: relative;
+}
+
+.grafico-titulo {
+    color: var(--azul-royal);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.chart-center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.chart-number {
+    display: block;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--azul-royal);
+    line-height: 1;
+}
+
+.chart-label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+/* ===========================
+   BUSCA
+   =========================== */
+.search-box {
+    background: var(--branco) !important;
+    padding: 15px;
+    border-radius: 8px;
+    border: none !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.search-box h3 {
+    color: var(--azul-royal) !important;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-box input[type="text"] {
+    background: var(--cinza-claro) !important;
+    border: 1px solid #ccc !important;
+    color: #333 !important;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.search-box input[type="text"]:focus {
+    border-color: var(--azul-royal) !important;
+}
+
+/* ===========================
+   POSTS / TAREFAS
+   =========================== */
+.post {
+    background-color: var(--branco);
+    color: var(--texto-escuro);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-left: 6px solid var(--azul-royal);
+    transition: transform 0.2s;
+}
+
+.post:hover {
+    transform: translateY(-3px);
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.post-header img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.post-header .nome {
+    font-weight: bold;
+    color: var(--azul-royal);
+}
+
+.post-footer {
+    font-size: 0.85rem;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.post-content {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    white-space: pre-wrap;
+    color: #333;
+}
+
+.edit-form-container {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: var(--cinza-claro);
+    border-radius: 8px;
+    border: 1px dashed #ccc;
+}
+
+/* Tarefas Concluídas */
+.task-concluida {
+    background-color: #e3e9f0 !important;
+    border-left: 6px solid var(--verde) !important;
+    opacity: 0.8;
+}
+
+.task-concluida .post-content {
+    color: #666 !important;
+    font-style: italic;
+    text-decoration: line-through;
+}
+
+/* Títulos das Seções */
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--branco);
+    padding-left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ===========================
+   FOOTER (Rodapé)
+   =========================== */
+.footer-bottom {
+    width: 100%;
+    margin-top: 40px;
+    text-align: center;
+    padding: 20px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom i {
+    color: var(--vermelho);
+}
+
+/* ===========================
+   RESPONSIVIDADE
+   =========================== */
+@media (max-width: 600px) {
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding-bottom: 80px; /* Espaço para menu bottom se houver */
+        padding-top: 10px;
+    }
+    
+    .lateral {
+        display: none; /* Em mobile, ideal seria transformar em menu inferior */
+    }
+    
+    .header-top {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .task-summary > div {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+}

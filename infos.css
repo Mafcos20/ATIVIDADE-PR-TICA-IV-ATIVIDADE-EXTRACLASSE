@@ -1,0 +1,186 @@
+:root {
+    --azul-royal: #00448E;
+    --azul-escuro: #002A5C;
+    --azul-claro: #2C88D9;
+    --branco: #FFFFFF;
+    --cinza-claro: #F0F4F8;
+    --texto-escuro: #1a1a1a;
+    --vermelho-erro: #e74c3c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto Mono', monospace;
+}
+
+body {
+    background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-royal) 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* Alinha Header, Card e Footer verticalmente */
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* ===========================
+   HEADER (Cabeçalho)
+   =========================== */
+.header-top {
+    background-color: var(--branco);
+    padding: 15px 25px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 450px; /* Largura alinhada com o container */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-bottom: 4px solid var(--azul-royal);
+}
+
+.header-logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--azul-royal);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ===========================
+   CARD DE INFORMAÇÕES
+   =========================== */
+.container {
+    background-color: var(--branco);
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    
+    /* Faixas estilo camisa */
+    border-top: 6px solid var(--azul-royal);
+    border-bottom: 6px solid var(--azul-royal);
+    
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+h1 {
+    color: var(--azul-royal);
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    border-bottom: 1px solid rgba(0, 68, 142, 0.1); /* Linha sutil abaixo do título */
+    padding-bottom: 20px;
+}
+
+/* ===========================
+   GRUPOS DE INFORMAÇÃO
+   =========================== */
+.info-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Estilo para o Label (Ex: "Usuário:") */
+.info-group label {
+    color: var(--azul-escuro);
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.9;
+}
+
+/* Estilo para o Valor (Ex: "Nome do Usuário") - Substitui o antigo 'p' */
+.info-value {
+    background-color: var(--cinza-claro);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--azul-claro); /* Detalhe lateral azul */
+    color: var(--texto-escuro);
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: transform 0.2s;
+    word-break: break-all;
+}
+
+.info-value:hover {
+    transform: translateX(5px);
+    background-color: #e8f0fe;
+}
+
+/* ===========================
+   BOTÃO VOLTAR
+   =========================== */
+button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px;
+    background-color: var(--azul-royal);
+    color: var(--branco);
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+button:hover {
+    background-color: var(--azul-claro);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+a {
+    text-decoration: none;
+    width: 100%;
+}
+
+/* ===========================
+   FOOTER (Rodapé)
+   =========================== */
+.footer-bottom {
+    margin-top: 10px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+}
+
+.footer-bottom i {
+    color: var(--vermelho-erro);
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .container {
+        padding: 25px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .header-top {
+        padding: 15px;
+        max-width: 90%;
+    }
+}
